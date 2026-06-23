@@ -1,0 +1,178 @@
+.folio {
+  min-height: 100vh;
+  padding: 32px;
+  background:
+    linear-gradient(135deg, rgba(47, 111, 97, 0.14), transparent 34%),
+    linear-gradient(315deg, rgba(212, 124, 72, 0.18), transparent 30%),
+    #f7f3ec;
+  color: #27211b;
+  font-family: Arial, sans-serif;
+}
+
+.folio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.folio-header h1 {
+  margin: 0;
+  color: #1f3d36;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.folio-header h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2f6f61, #d47c48, #7c5ca8);
+}
+
+.folio-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+  min-height: calc(100vh - 125px);
+}
+
+.folio-list,
+.folio-editor {
+  background: #fffdf8;
+  border: 1px solid #dfd5c6;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(65, 52, 38, 0.08);
+  padding: 20px;
+}
+
+.folio-list {
+  border-top: 5px solid #d47c48;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.folio-editor {
+  border-top: 5px solid #2f6f61;
+  min-height: calc(100vh - 120px);
+}
+
+.folio-list article {
+  border-bottom: 1px solid #e8dfd1;
+  border-left: 4px solid #7c5ca8;
+  border-radius: 6px;
+  background: #fff7e8;
+  padding: 14px 0;
+  padding-left: 14px;
+}
+
+.folio-list article:last-child {
+  border-bottom: 0;
+}
+
+.folio-list article:nth-child(3n + 1) {
+  border-left-color: #2f6f61;
+}
+
+.folio-list article:nth-child(3n + 2) {
+  border-left-color: #d47c48;
+}
+
+.folio-list article:nth-child(3n + 3) {
+  border-left-color: #7c5ca8;
+}
+
+.folio-list h4 {
+  margin: 0 0 6px;
+  color: #243f38;
+  font-size: 18px;
+}
+
+.folio-list p {
+  margin: 0 0 12px;
+  color: #6f6255;
+  line-height: 1.5;
+}
+
+.folio-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.folio-editor input,
+.folio-editor textarea {
+  width: 100%;
+  border: 1px solid #d8cdbd;
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #27211b;
+  box-sizing: border-box;
+  font-size: 16px;
+  padding: 12px;
+}
+
+.folio-editor input:focus,
+.folio-editor textarea:focus {
+  border-color: #7c5ca8;
+  box-shadow: 0 0 0 3px rgba(124, 92, 168, 0.18);
+  outline: none;
+}
+
+.folio-editor textarea {
+  flex: 1;
+  min-height: 360px;
+  resize: none;
+}
+
+.folio-editor button {
+  align-self: flex-end;
+  min-width: 120px;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  background: #2f6f61;
+  color: #fffdf8;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 14px;
+}
+
+button:hover {
+  background: #25584d;
+}
+
+.folio-list button {
+  background: #9f4636;
+}
+
+.folio-list button:hover {
+  background: #81382b;
+}
+
+@media (max-width: 700px) {
+  .folio {
+    padding: 16px;
+  }
+
+  .folio-layout {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .folio-list,
+  .folio-editor {
+    max-height: none;
+    min-height: auto;
+  }
+
+  .folio-editor textarea {
+    min-height: 240px;
+  }
+}

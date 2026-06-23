@@ -1,0 +1,30 @@
+<main class="folio">
+  <header class="folio-header">
+    <h1> Folio </h1>
+  </header>
+
+  <section class="folio-layout">
+    <aside class="folio-list">
+      @for (note of notes(); track note.id) {
+        <article>
+          <h4>{{ note.title }}</h4>
+          <p>{{ note.content }}</p>
+
+          <button type="button" (click)="deleteFolio(note.id)">
+            Delete
+          </button>
+        </article>
+      } @empty {
+        <p>No folios yet. Add your first note.</p>
+      }
+    </aside>
+
+
+    <section class="folio-editor">
+      <input type="text" placeholder="Folio title" [(ngModel)]="newTitle" />
+      <textarea placeholder="Start writing..." [(ngModel)]="newContent"></textarea>
+      <button type="button" (click)="addFolio()">Add</button>
+
+    </section>
+  </section>
+</main>
